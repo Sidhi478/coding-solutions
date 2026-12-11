@@ -47,8 +47,8 @@ Java
 
 **Language:** Java  
 **Runtime:** 0 ms  
-**Memory:** 41.3 MB  
-**Submitted:** 2026-12-11T07:58:09.999Z  
+**Memory:** 41.7 MB  
+**Submitted:** 2026-12-11T07:59:38.556Z  
 
 ```java
 
@@ -65,30 +65,36 @@ class Solution {
         int i = 0;
         int j = 0;
 
-        // Match from left
         while (i < n && j < m) {
+
             if (s.charAt(i) == t.charAt(j)) {
                 i++;
+                j++;
+            } else {
+                i++;
+                j++;
+                
+                // Try replacing this character
+                if (i == n) {
+                    return true;
+                }
+
+                // Check whether remaining characters match
+                int k = i;
+                int l = j;
+
+                while (k < n && l < m) {
+                    if (s.charAt(k) == t.charAt(l)) {
+                        k++;
+                    }
+                    l++;
+                }
+
+                return k == n;
             }
-            j++;
         }
 
-        if (i == n) {
-            return true;
-        }
-
-        // Match from right
-        int x = n - 1;
-        int y = m - 1;
-
-        while (x >= 0 && y >= 0) {
-            if (s.charAt(x) == t.charAt(y)) {
-                x--;
-            }
-            y--;
-        }
-
-        return x == 0;
+        return i == n;
     }
 }
 
