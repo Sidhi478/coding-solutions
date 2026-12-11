@@ -40,9 +40,9 @@ Explanation: There is no common prefix among the input strings.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42 MB  
-**Submitted:** 2026-12-11T18:27:15.674Z  
+**Runtime:** 1 ms (beats 61.11%)  
+**Memory:** 42.5 MB (beats 88.54%)  
+**Submitted:** 2026-12-11T18:27:21.166Z  
 
 ```java
 class Solution {
