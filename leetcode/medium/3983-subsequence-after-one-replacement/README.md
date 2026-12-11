@@ -47,8 +47,8 @@ Java
 
 **Language:** Java  
 **Runtime:** 0 ms  
-**Memory:** 41.7 MB  
-**Submitted:** 2026-12-11T07:57:11.258Z  
+**Memory:** 42 MB  
+**Submitted:** 2026-12-11T07:58:45.125Z  
 
 ```java
 
@@ -64,27 +64,29 @@ class Solution {
 
         int i = 0;
         int j = 0;
-        int mismatch = 0;
 
         while (i < n && j < m) {
-
             if (s.charAt(i) == t.charAt(j)) {
                 i++;
-                j++;
-            } 
-            else {
-                mismatch++;
-
-                if (mismatch > 1) {
-                    j++;
-                } else {
-                    i++;
-                    j++;
-                }
             }
+            j++;
         }
 
-        return i == n;
+        if (i == n) {
+            return true;
+        }
+
+        int x = n - 1;
+        int y = m - 1;
+
+        while (x >= 0 && y >= 0) {
+            if (s.charAt(x) == t.charAt(y)) {
+                x--;
+            }
+            y--;
+        }
+
+        return x <= 0;
     }
 }
 
