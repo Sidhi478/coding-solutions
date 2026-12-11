@@ -47,8 +47,8 @@ Java
 
 **Language:** Java  
 **Runtime:** 0 ms  
-**Memory:** 42 MB  
-**Submitted:** 2026-12-11T07:58:45.125Z  
+**Memory:** 41.3 MB  
+**Submitted:** 2026-12-11T07:58:09.999Z  
 
 ```java
 
@@ -65,6 +65,7 @@ class Solution {
         int i = 0;
         int j = 0;
 
+        // Match from left
         while (i < n && j < m) {
             if (s.charAt(i) == t.charAt(j)) {
                 i++;
@@ -76,6 +77,7 @@ class Solution {
             return true;
         }
 
+        // Match from right
         int x = n - 1;
         int y = m - 1;
 
@@ -86,7 +88,7 @@ class Solution {
             y--;
         }
 
-        return x <= 0;
+        return x == 0;
     }
 }
 
