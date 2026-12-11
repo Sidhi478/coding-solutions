@@ -12,7 +12,6 @@ class Solution {
         int i = 0;
         int j = 0;
 
-        // Match from left
         while (i < n && j < m) {
             if (s.charAt(i) == t.charAt(j)) {
                 i++;
@@ -24,7 +23,6 @@ class Solution {
             return true;
         }
 
-        // Match from right
         int x = n - 1;
         int y = m - 1;
 
@@ -35,6 +33,6 @@ class Solution {
             y--;
         }
 
-        return x == 0;
+        return x <= 0;
     }
 }
